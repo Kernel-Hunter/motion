@@ -4,6 +4,12 @@ Motion adheres to [Semantic Versioning](http://semver.org/).
 
 Undocumented APIs should be considered internal and may change without warning.
 
+## [15.0.4] UNRELEASED
+
+### Fixed
+
+-   `frame`: `cancelFrame` stops a callback queued later in the same step.
+
 ## [15.0.3] 2026-12-11
 
 ### Changed

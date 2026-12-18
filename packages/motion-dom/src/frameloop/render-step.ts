@@ -81,9 +81,12 @@ export function createRenderStep(runNextFrame: () => void): Step {
         },
 
         /**
-         * Cancel the provided callback from running on the next frame.
+         * Cancel the provided callback from running. While a step is being
+         * processed, callbacks yet to run are in `thisFrame`, so remove it
+         * from there too. It's empty outside of `process`.
          */
         cancel: (callback) => {
+            thisFrame.delete(callback)
             nextFrame.delete(callback)
             toKeepAlive.delete(callback)
         },
